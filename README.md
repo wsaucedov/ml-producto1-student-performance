@@ -1,4 +1,4 @@
-# Predicción de la nota final en educación secundaria con k-NN
+# Predicción de la nota final en educación secundaria
 
 Producto 1 del proyecto integrador · *Machine Learning y Deep Learning* · Escuela de Posgrado – UPG de Ingeniería y Arquitectura, Universidad Peruana Unión.
 Docente: Johann A. Ospina-Galindez · Autor: Dr. Walter Saucedo Vega (trabajo individual).
@@ -33,11 +33,14 @@ Se incluye además una copia en `data/student-por.csv`; para usarla, cambie `DAT
 ├── data/
 │   └── student-por.csv                  # copia de los datos (CC BY 4.0, Cortez, 2008)
 ├── notebooks/
-│   └── S03_Avance_no_lineal_no_supervisado.ipynb   # semana 3, ejecutado con salidas
+│   ├── S03_Avance_no_lineal_no_supervisado.ipynb   # semana 3, ejecutado con salidas
+│   └── Producto2_Estudio_comparativo.ipynb         # Producto 2, ejecutado con salidas
 ├── resultados/
-│   └── semana3/                         # fig01…fig11 y tabla1…tabla5
+│   ├── semana3/                         # fig01…fig11 y tabla1…tabla5
+│   └── producto2/                       # figuras 1–6 y tablas 1–5 del Producto 2
 ├── informes/
-│   └── S03_Interpretaciones.docx        # informe de interpretaciones, semana 3
+│   ├── S03_Interpretaciones.docx        # informe de interpretaciones, semana 3
+│   └── Producto2_Informe.docx           # informe del estudio comparativo
 ├── requirements.txt
 └── README.md
 ```
@@ -72,6 +75,15 @@ El k-NN reduce el RMSE en 7.6 %, pero predice notas en un rango estrecho (10.3�
 - Los estudiantes forman un continuo sin grupos naturales (silueta 0.13; DBSCAN encuentra una sola densidad). Aun así, el corte de k-means en K = 2 separa un grupo de riesgo (27 %) con 2 puntos menos de nota y el triple de desaprobados (25.9 % frente a 8.8 %).
 
 Notebook: [`notebooks/S03_Avance_no_lineal_no_supervisado.ipynb`](notebooks/S03_Avance_no_lineal_no_supervisado.ipynb) · Informe: [`informes/S03_Interpretaciones.docx`](informes/S03_Interpretaciones.docx) · Figuras y tablas: [`resultados/semana3/`](resultados/semana3/)
+
+## Producto 2 · Estudio comparativo de modelos
+
+- Se compararon ocho modelos con el mismo protocolo (búsqueda de hiperparámetros con validación cruzada interna, validación cruzada de 5 particiones y una evaluación única en prueba): Ridge (línea base), k-NN, árbol podado, random forest, HistGradientBoosting, XGBoost, LightGBM y stacking.
+- El stacking (RMSE 2.17 ± 0.10) y el random forest (2.18 ± 0.11) obtienen los menores errores, pero solo 0.06 puntos por debajo de Ridge (2.23 ± 0.11), menos que la variabilidad entre particiones. En prueba, el random forest logra RMSE 2.14 y R² 0.30, frente a 2.28 y 0.21 de Ridge.
+- Se eligió el random forest para la unidad III: gana a Ridge en 4 de 5 particiones, es casi igual al stacking y se ajusta unas 11 veces más rápido. Promediar funcionó mejor que el boosting, coherente con una señal débil y sin grupos naturales.
+- Las desaprobaciones previas y la aspiración a la educación superior dominan la importancia por permutación. Todos los modelos sobrestiman a quienes desaprueban (el random forest detecta a 7 de 19), por lo que la unidad III evaluará también la formulación como clasificación.
+
+Notebook: [`notebooks/Producto2_Estudio_comparativo.ipynb`](notebooks/Producto2_Estudio_comparativo.ipynb) · Informe: [`informes/Producto2_Informe.docx`](informes/Producto2_Informe.docx) · Figuras y tablas: [`resultados/producto2/`](resultados/producto2/)
 
 ## Licencia y citación
 
