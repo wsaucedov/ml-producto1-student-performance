@@ -32,6 +32,12 @@ Se incluye además una copia en `data/student-por.csv`; para usarla, cambie `DAT
 ├── Producto1_StudentPerformance.ipynb   # notebook completo (desarrollado desde S01_Producto1_Plantilla.ipynb)
 ├── data/
 │   └── student-por.csv                  # copia de los datos (CC BY 4.0, Cortez, 2008)
+├── notebooks/
+│   └── S03_Avance_no_lineal_no_supervisado.ipynb   # semana 3, ejecutado con salidas
+├── resultados/
+│   └── semana3/                         # fig01…fig11 y tabla1…tabla5
+├── informes/
+│   └── S03_Interpretaciones.docx        # informe de interpretaciones, semana 3
 ├── requirements.txt
 └── README.md
 ```
@@ -57,6 +63,15 @@ Todas las particiones usan semillas fijas (`SEMILLA = 2026`; semillas 1–5 en e
 | k-NN (k = 35) | 2.38 | 1.94 | 0.13 |
 
 El k-NN reduce el RMSE en 7.6 %, pero predice notas en un rango estrecho (10.3–14.1) y no identifica a ninguno de los 19 estudiantes que desaprobaron. El k óptimo varía entre 7 y 50 según la partición.
+
+## Semana 3 · Modelos no lineales y estructura de los datos
+
+- Ningún modelo no lineal supera a la línea base: Ridge obtiene el menor RMSE de validación cruzada (2.23 ± 0.11 puntos) y la SVM con kernel radial queda empatada (2.25); k-NN (2.34) y el árbol podado (2.46) son peores. La relación entre predictores y nota es aproximadamente lineal y débil (R² ≈ 0.2).
+- Sobre el mismo conjunto de prueba del Producto 1, Ridge baja el RMSE de 2.38 (k-NN) a 2.28. El árbol podado (7 hojas) da reglas de alerta legibles: haber desaprobado algún curso y no aspirar a la educación superior llevan a notas medias por debajo de 10.
+- Las variables son poco redundantes (18 de 56 componentes para el 80 % de la varianza). CP1 resume un estilo de vida de riesgo (alcohol, salidas, desaprobaciones, inasistencias) y CP2, el capital educativo familiar.
+- Los estudiantes forman un continuo sin grupos naturales (silueta 0.13; DBSCAN encuentra una sola densidad). Aun así, el corte de k-means en K = 2 separa un grupo de riesgo (27 %) con 2 puntos menos de nota y el triple de desaprobados (25.9 % frente a 8.8 %).
+
+Notebook: [`notebooks/S03_Avance_no_lineal_no_supervisado.ipynb`](notebooks/S03_Avance_no_lineal_no_supervisado.ipynb) · Informe: [`informes/S03_Interpretaciones.docx`](informes/S03_Interpretaciones.docx) · Figuras y tablas: [`resultados/semana3/`](resultados/semana3/)
 
 ## Licencia y citación
 
