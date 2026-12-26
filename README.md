@@ -34,14 +34,17 @@ Se incluye además una copia en `data/student-por.csv`; para usarla, cambie `DAT
 │   └── student-por.csv                  # copia de los datos (CC BY 4.0, Cortez, 2008)
 ├── notebooks/
 │   ├── S03_Avance_no_lineal_no_supervisado.ipynb   # semana 3, ejecutado con salidas
-│   └── Producto2_Estudio_comparativo.ipynb         # Producto 2, ejecutado con salidas
+│   ├── Producto2_Estudio_comparativo.ipynb         # Producto 2, ejecutado con salidas
+│   └── S05_Metricas_y_validacion.ipynb             # sesión 5, ejecutado con salidas
 ├── resultados/
 │   ├── semana3/                         # fig01…fig11 y tabla1…tabla5
-│   └── producto2/                       # figuras 1–6 y tablas 1–5 del Producto 2
+│   ├── producto2/                       # figuras 1–6 y tablas 1–5 del Producto 2
+│   └── sesion5/                         # figuras S1–S3 y tablas S1–S6 de la sesión 5
 ├── informes/
 │   ├── S03_Interpretaciones.docx        # informe de interpretaciones, semana 3
-│   └── Producto2_Informe.docx           # informe del estudio comparativo
-├── requirements.txt
+│   ├── Producto2_Informe.docx           # informe del estudio comparativo
+│   └── S05_Metricas_y_protocolo_validacion.docx   # métricas y protocolo de validación, sesión 5
+├── requirements.txt                     # versiones exactas, incluidas xgboost y lightgbm
 └── README.md
 ```
 
@@ -84,6 +87,15 @@ Notebook: [`notebooks/S03_Avance_no_lineal_no_supervisado.ipynb`](notebooks/S03_
 - Las desaprobaciones previas y la aspiración a la educación superior dominan la importancia por permutación. Todos los modelos sobrestiman a quienes desaprueban (el random forest detecta a 7 de 19), por lo que la unidad III evaluará también la formulación como clasificación.
 
 Notebook: [`notebooks/Producto2_Estudio_comparativo.ipynb`](notebooks/Producto2_Estudio_comparativo.ipynb) · Informe: [`informes/Producto2_Informe.docx`](informes/Producto2_Informe.docx) · Figuras y tablas: [`resultados/producto2/`](resultados/producto2/)
+
+## Sesión 5 · Métricas y protocolo de validación
+
+- **Métricas.** Principal: RMSE. Secundarias: MAE, PR-AUC y AUC-ROC para detectar a quienes desaprueban (G3 < 10; prevalencia 0.13), sensibilidad y precisión de la alerta con un umbral elegido en validación (F2), y pendiente de calibración.
+- **Esquema.** k-fold de 5 particiones estratificado por escuela × nivel de nota y repetido 5 veces (25 estimaciones). El conjunto de prueba (127 estudiantes) sigue reservado y se usará una sola vez en el Producto 3.
+- **Auditoría de fuga.** Diccionario de datos con el momento de registro de cada variable. Se excluye `absences` (registro escolar del año en curso). No hay duplicados ni identificadores, y todo el preprocesamiento está dentro de un `Pipeline`.
+- **Reevaluación.** Sin `absences`, el RMSE de los modelos sube entre 0.03 y 0.06 puntos. Con el nuevo esquema, el random forest (2.16 ± 0.18) gana a Ridge (2.25 ± 0.17) en 23 de 25 particiones. La validación anidada muestra un optimismo de 0.01 puntos o menos por la selección de hiperparámetros.
+
+Notebook: [`notebooks/S05_Metricas_y_validacion.ipynb`](notebooks/S05_Metricas_y_validacion.ipynb) · Documento: [`informes/S05_Metricas_y_protocolo_validacion.docx`](informes/S05_Metricas_y_protocolo_validacion.docx) · Figuras y tablas: [`resultados/sesion5/`](resultados/sesion5/)
 
 ## Licencia y citación
 

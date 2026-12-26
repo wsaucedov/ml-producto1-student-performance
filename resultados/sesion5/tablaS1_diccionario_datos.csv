@@ -1,0 +1,34 @@
+Variable,Descripción,Momento de registro,Decisión
+school,Escuela (GP o MS),Antes del año (registro administrativo o trayectoria previa),Se mantiene
+sex,Sexo,Antes del año (registro administrativo o trayectoria previa),Se mantiene
+age,Edad (15–22),Antes del año (registro administrativo o trayectoria previa),Se mantiene
+address,Zona del domicilio (urbana o rural),Antes del año (registro administrativo o trayectoria previa),Se mantiene
+famsize,Tamaño de la familia,Antes del año (registro administrativo o trayectoria previa),Se mantiene
+Pstatus,Convivencia de los padres,Antes del año (registro administrativo o trayectoria previa),Se mantiene
+Medu,Educación de la madre (0–4),Antes del año (registro administrativo o trayectoria previa),Se mantiene
+Fedu,Educación del padre (0–4),Antes del año (registro administrativo o trayectoria previa),Se mantiene
+Mjob,Ocupación de la madre,Antes del año (registro administrativo o trayectoria previa),Se mantiene
+Fjob,Ocupación del padre,Antes del año (registro administrativo o trayectoria previa),Se mantiene
+reason,Motivo de elección de la escuela,Antes del año (registro administrativo o trayectoria previa),Se mantiene
+guardian,Apoderado,Antes del año (registro administrativo o trayectoria previa),Se mantiene
+traveltime,Tiempo de viaje (1–4),Antes del año (registro administrativo o trayectoria previa),Se mantiene
+failures,Cursos desaprobados en años anteriores (0–3),Antes del año (registro administrativo o trayectoria previa),Se mantiene
+nursery,Asistió a educación inicial,Antes del año (registro administrativo o trayectoria previa),Se mantiene
+higher,Aspira a la educación superior,Antes del año (registro administrativo o trayectoria previa),Se mantiene
+internet,Internet en casa,Antes del año (registro administrativo o trayectoria previa),Se mantiene
+studytime,Horas de estudio semanales (1–4),"Cuestionario (hábitos autodeclarados, se suponen estables)",Se mantiene
+famsup,Apoyo educativo familiar,"Cuestionario (hábitos autodeclarados, se suponen estables)",Se mantiene
+activities,Actividades extracurriculares,"Cuestionario (hábitos autodeclarados, se suponen estables)",Se mantiene
+romantic,Relación de pareja,"Cuestionario (hábitos autodeclarados, se suponen estables)",Se mantiene
+famrel,Calidad de las relaciones familiares (1–5),"Cuestionario (hábitos autodeclarados, se suponen estables)",Se mantiene
+freetime,Tiempo libre (1–5),"Cuestionario (hábitos autodeclarados, se suponen estables)",Se mantiene
+goout,Salidas con amigos (1–5),"Cuestionario (hábitos autodeclarados, se suponen estables)",Se mantiene
+Dalc,Consumo de alcohol entre semana (1–5),"Cuestionario (hábitos autodeclarados, se suponen estables)",Se mantiene
+Walc,Consumo de alcohol el fin de semana (1–5),"Cuestionario (hábitos autodeclarados, se suponen estables)",Se mantiene
+health,Estado de salud (1–5),"Cuestionario (hábitos autodeclarados, se suponen estables)",Se mantiene
+schoolsup,Apoyo educativo de la escuela,"Durante el año, momento ambiguo (posible causalidad inversa)",Se mantiene; análisis de sensibilidad
+paid,Clases particulares pagadas del curso,"Durante el año, momento ambiguo (posible causalidad inversa)",Se mantiene; análisis de sensibilidad
+absences,Inasistencias escolares,Durante el año (registro escolar del año en curso),Excluida (sesión 5)
+G1,Nota del 1.er periodo,Durante el año (registro escolar del año en curso),Excluida (Producto 2)
+G2,Nota del 2.º periodo,Durante el año (registro escolar del año en curso),Excluida (Producto 2)
+G3,Nota final (0–20),Fin del año (variable respuesta),Respuesta
